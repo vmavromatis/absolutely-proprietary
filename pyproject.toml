@@ -1,0 +1,31 @@
+[project]
+name = 'absolutely-proprietary'
+version = '1.0.0'
+requires-python = ">=3.4"
+description = 'Proprietary package detector for arch-based distros.'
+classifiers = [
+    'Development Status :: 3 - Alpha',
+    'Intended Audience :: Developers',
+    'Topic :: Software Development :: Build Tools',
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3.4',
+    'Programming Language :: Python :: 3.5',
+    'Programming Language :: Python :: 3.6',
+]
+authors = [
+    {name = 'vmavromatis', email = 'bill.mavromatis@protonmail.com'}
+]
+readme = {file = 'README.md', content-type = 'text/markdown'}
+license = 'GPL-3.0-only'
+license-files = ['LICENSE']
+
+[project.urls]
+'Source' = 'https://github.com/vmavromatis/absolutely-proprietary'
+'Issues' = 'https://github.com/vmavromatis/absolutely-proprietary/issues'
+
+[project.scripts]
+absolutely-proprietary = 'absolutely_proprietary:main'
+
+[build-system]
+requires = ['setuptools >= 77.0.3']
+build-backend = 'setuptools.build_meta'
