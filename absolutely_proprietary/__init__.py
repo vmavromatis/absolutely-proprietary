@@ -2,7 +2,6 @@
 import sys
 import os
 import subprocess
-import urllib.request
 import argparse
 import tempfile
 
@@ -84,9 +83,9 @@ sort_group.add_argument('-a', '--alternative', action='store_true',
                         help='Sort the table by the alternative column')
 args = parser.parse_args()
 
-BLACKLIST_URLS = [
-    "https://git.parabola.nu/blacklist.git/plain/blacklist.txt",
-    "https://git.parabola.nu/blacklist.git/plain/aur-blacklist.txt"
+BLACKLIST_FILES = [
+    "blacklist.txt",
+    "aur-blacklist.txt"
 ]
 
 IGNORE_REASONS = [
@@ -109,10 +108,14 @@ packages = subprocess.check_output(
     ["pacman", "-Qq"]).decode().strip().split('\n')
 
 blacklist_list = []
-for url in BLACKLIST_URLS:
-    print("Downloading {}".format(url))
-    blacklist_list.extend(
-        urllib.request.urlopen(url).read().decode().strip().split('\n'))
+
+for blacklist_filename in BLACKLIST_FILES:
+    print("Parsing {}".format(blacklist_filename))
+    with open(blacklist_filename) as f:
+        parsed_file = [line.strip() for line in f.readlines()]
+
+    blacklist_list.extend(parsed_file)
+
 
 blacklist_list = [bl for bl in blacklist_list if len(bl) > 0]
 print("Comparing local packages to remote...")
