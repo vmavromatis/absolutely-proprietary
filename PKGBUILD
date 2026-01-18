@@ -9,7 +9,7 @@ arch=('any')
 url="https://github.com/vmavromatis/${_pkgname}"
 license=('GPL3')
 depends=('python'
-         'python-setuptools')
+         'python-setuptools' 'wget')
 source=("git+https://github.com/vmavromatis/${_pkgname}.git")
 md5sums=('SKIP')
 
