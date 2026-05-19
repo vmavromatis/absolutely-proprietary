@@ -21,6 +21,6 @@ pkgver() {
 package() {
   cd "absolutely-proprietary"
   python setup.py install --prefix=/usr --root="$pkgdir/" --optimize=1
-  install -Dm644 "$srcdir/absolutely-proprietary/LICENSE.md" \
+  install -Dm644 "$srcdir/absolutely-proprietary/LICENSE" \
                  "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
