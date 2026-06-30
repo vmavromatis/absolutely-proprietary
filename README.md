@@ -9,11 +9,14 @@ https://aur.archlinux.org/packages/absolutely-proprietary/
 # Install
 `git clone https://github.com/vmavromatis/absolutely-proprietary.git`
 `cd absolutely-proprietary`
+`makepkg`
+`sudo pacman -U absolutely-proprietary-git-r92.632ebf7-1-any.pkg.tar.zst`
 # Update
 `cd absolutely-proprietary`
 `git pull https://github.com/vmavromatis/absolutely-proprietary.git`
+
 # Run
-`python absolutely_proprietary/__init__.py [arguments]`
+`absolutely-proprietary [arguments]`
 
 Explanation of terms:
 - *nonfree*: This package is blatantly nonfree software.
